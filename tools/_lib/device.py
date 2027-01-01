@@ -107,13 +107,6 @@ def modules(tree, out, cc):
         )
         return result
 
-    root = out / "NvmeRootBinding.cpp"
-    path = X / "src/UniXNU-sheng/package/SourceRootBinding.cpp"
-    root.write_text(
-        path.read_text().replace(
-            "native_ufs_block_authenticates", "gk_block_authenticates"
-        )
-    )
     shutil.copyfile(X / "src/UniXNU-sheng/package/BootPower.h", out / "BootPower.h")
     extra = []
     cover_links = {}
@@ -280,7 +273,6 @@ def modules(tree, out, cc):
         out / "StorageABI.o",
         out / "StorageAddresses.o",
         compile_obj(SOURCE / "GaokunPolicy.cpp"),
-        compile_obj(root),
         *[
             compile_obj(SOURCE / (name + ".cpp"))
             for name in (

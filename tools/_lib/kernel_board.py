@@ -318,6 +318,13 @@ def display(tree):
     for src in ("KeyStoreProbe.cpp", "SoftwareAesProbe.cpp"):
         (out / src).write_text(upstream("package/" + src))
     body = upstream("package/LegacyDisplayProbe.cpp")
+    probe_start = body.find("void native_legacy_display_probe(void);")
+    probe_end = body.find(
+        "void native_legacy_display_late_probe(void);", probe_start
+    )
+    require(probe_start >= 0 and probe_end > probe_start,
+            "pinned legacy display probe missing")
+    legacy_probe = body[probe_start:probe_end]
     # Leave sheng's peripheral probes out. Preserve its IOBSD publication and class lifecycle.
     body = (
         body[: body.index("extern void native_hid_input_probe(void);")]
@@ -343,6 +350,10 @@ void native_legacy_display_late_probe(void) {
             )
         )
     )
+    if "void native_legacy_display_probe(void) {" not in body:
+        marker = "extern void native_keystore_probe(void);\n"
+        require(marker in body, "legacy display probe insertion point changed")
+        body = body.replace(marker, legacy_probe + "\n" + marker, 1)
     require(
         "IOService *display=pendingLegacyDisplay" in body, "late probe context changed"
     )
