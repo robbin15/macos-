@@ -189,9 +189,6 @@
  native_owner_macos_gpu_addon(proc_t p, user_addr_t scratch)
  {
 @@ -9808,6 +9989,13 @@
- #ifdef XNU_OWNER_APP_VOLUME_UUID
- 	if (!error) native_owner_macos_app_cryptex(p, scratch);
- #endif
 +	unsigned osk_mode = 0;
 +	if (!error && PE_parse_boot_argn("gaokun-osk", &osk_mode, sizeof(osk_mode)) &&
 +	    (osk_mode == 1 || osk_mode == 2)) {

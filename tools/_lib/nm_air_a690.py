@@ -124,7 +124,9 @@ def ensure_mesa_ir3_patches(mesa_src: Path, mesa_builds=()):
                 )
             subprocess.run(["git", "-C", str(mesa_src), "apply", str(patch_path)], check=True)
             applied_any = True
-    ninja_bin = shutil.which("ninja") or "/opt/homebrew/bin/ninja"
+    ninja_bin = shutil.which("ninja")
+    if not ninja_bin:
+        raise FileNotFoundError("ninja missing from PATH")
     for build_dir in mesa_builds:
         build_path = Path(build_dir)
         if (build_path / "build.ninja").is_file():

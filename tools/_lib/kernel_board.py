@@ -324,6 +324,10 @@ def display(tree):
         + """extern void native_keystore_probe(void);
 extern void sheng_software_aes_probe(void);
 extern void gaokun_platform_probe(void);
+void native_legacy_display_probe(void) {
+    sheng_software_aes_probe();
+    native_keystore_probe();
+}
 void native_legacy_display_late_probe(void) {
     sheng_software_aes_probe();
     native_keystore_probe();
