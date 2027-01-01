@@ -4,8 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 from stack import read, run
-
-LLVM = Path("/opt/homebrew/opt/llvm/bin")
+from toolchain import llvm_tool
 
 
 def objects(tree: Path, out: Path, cc, includes: list[str], adsp_incs: list[str], source: Path) -> list[Path]:
@@ -17,7 +16,7 @@ def objects(tree: Path, out: Path, cc, includes: list[str], adsp_incs: list[str]
     cc(tree, source / "GaokunCdspService.cpp", svc_raw, includes)
     svc_late = out / "GaokunCdspService.late.o"
     run(
-        LLVM / "llvm-objcopy",
+        llvm_tool("llvm-objcopy"),
         "--remove-section=__DATA,__mod_init_func",
         "--globalize-symbol=__GLOBAL__sub_I_GaokunCdspService.cpp",
         svc_raw,
